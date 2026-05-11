@@ -1,0 +1,27 @@
+@namespace AddValidationRepro
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>AddValidation repro</title>
+    <style>
+        body { font-family: system-ui, sans-serif; max-width: 40rem; margin: 2rem auto; padding: 0 1rem; }
+        label { display: block; margin: 0.5rem 0; }
+        input { width: 100%; padding: 0.25rem; box-sizing: border-box; }
+        button { margin-top: 0.5rem; padding: 0.4rem 0.8rem; }
+    </style>
+</head>
+<body>
+    <h1>Submit a widget</h1>
+    <p>
+        <code>Name</code> is <code>[Required, MaxLength(100)]</code>. When the ValidationsGenerator is healthy,
+        empty or 101+ character values return HTTP 400 with validation errors. When the generator has aborted
+        (the bug this repro demonstrates), the endpoint accepts whatever you send.
+    </p>
+    <form method="post" action="/widgets">
+        <label>Name: <input type="text" name="Name" /></label>
+        <button type="submit">Submit</button>
+    </form>
+</body>
+</html>
