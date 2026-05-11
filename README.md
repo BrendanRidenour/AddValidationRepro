@@ -43,7 +43,7 @@ context.RegisterSourceOutput(emitInputs, ...);
 
 ## Proposed fix
 
-Add `.Collect()` on `addValidation` before `.Combine(validatableTypes)`, and adjust `Emit` to consume an `ImmutableArray<InterceptableLocation>` instead of a single `InterceptableLocation?`. One emission, all call sites consolidated.
+Add `.Collect()` on `addValidation` before `.Combine(validatableTypes)`, and adjust `Emit` to consume an `ImmutableArray<InterceptableLocation?>` instead of a single `InterceptableLocation?`. One emission, all call sites consolidated.
 
 ## Versions
 
